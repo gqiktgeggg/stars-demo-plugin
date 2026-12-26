@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "AXM • Stars Demo",
+  "description": "Демонстрационный счётчик без изменения реального баланса.",
+  "author": "AXM",
+  "homepage": "https://github.com/gqiktgeggg/stars-demo-plugin",
+  "plugins": [
+    {
+      "id": "stars_demo",
+      "name": "Stars Demo",
+      "description": "Отдельный демонстрационный счётчик. Не изменяет баланс Telegram Stars.",
+      "author": "AXM",
+      "version": "1.0.1",
+      "category": "fun",
+      "icon": "exteraPlugins/1",
+      "app_version": ">=12.5.1",
+      "sdk_version": ">=1.4.4.3",
+      "file": "stars_demo.plugin",
+      "size": 2502,
+      "sha256": "34c52d8e99b615e18f3d552c19b42988f906f73cb4e4d996d1f2bae670b70b82"
+    }
+  ]
+}
