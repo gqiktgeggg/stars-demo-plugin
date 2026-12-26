@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+from base_plugin import BasePlugin
+from ui.settings import Header, Input, Text, Switch, Divider
+from ui.alert import AlertDialogBuilder
+from client_utils import get_last_fragment
+
+__id__ = "stars_demo"
+__name__ = "Stars Demo"
+__description__ = "Отдельный демонстрационный счётчик. Не изменяет баланс Telegram Stars."
+__author__ = "AXM"
+__version__ = "1.0.0"
+__icon__ = "exteraPlugins/1"
+__app_version__ = ">=12.5.1"
+__sdk_version__ = ">=1.4.4.3"
+
+
+class StarsDemoPlugin(BasePlugin):
+    def create_settings(self):
+        return [
+            Header(text="DEMO • Учебный счётчик"),
+            Switch(key="demo_enabled", text="Включить деморежим", default=True),
+            Input(key="demo_amount", text="Количество демо-звёзд",
+                  default="10000", subtext="Целое число от 0 до 999 999 999 999"),
+            Text(text="Показать DEMO", accent=True, on_click=self._show_demo),
+            Text(text="Сбросить счётчик", on_click=self._reset),
+            Divider(text="Только демонстрация. Реальные звёзды не изменяются."),
+        ]
+
+    def _reset(self, *args):
+        self.set_setting("demo_amount", "10000", reload_settings=True)
+
+    def _message(self):
+        if not self.get_setting("demo_enabled", True):
+            return "Деморежим отключён."
+        raw = str(self.get_setting("demo_amount", "10000")).strip()
+        if not raw or len(raw) > 12 or not raw.isascii() or not raw.isdecimal():
+            return "Введите целое число от 0 до 999 999 999 999 в настройках."
+        amount = int(raw)
+        formatted = format(amount, ",").replace(",", " ")
+        return f"★ {formatted} DEMO-звёзд\n\nВымышленное значение. Не является балансом Telegram."
+
+    def _show_demo(self, *args):
+        fragment = get_last_fragment()
+        if fragment is None:
+            return
+        activity = fragment.getParentActivity()
+        if activity is None:
+            return
+        dialog = AlertDialogBuilder(activity)
+        dialog.set_title("Stars Demo • НЕ РЕАЛЬНЫЙ БАЛАНС")
+        dialog.set_message(self._message())
+        dialog.set_positive_button("Закрыть", lambda builder, which: builder.dismiss())
+        dialog.show()
